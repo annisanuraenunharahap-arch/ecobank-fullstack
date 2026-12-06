@@ -1,5 +1,6 @@
 {
   "expo": {
+    "scheme": "ecobank",
     "name": "ecobank",
     "slug": "ecobank",
     "version": "1.0.0",
@@ -18,7 +19,13 @@
       }
     },
     "web": {
+      "bundler": "metro",
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store"
+    ]
   }
 }
