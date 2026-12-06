@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS ecobank_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ecobank_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS deposits (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  waste_type VARCHAR(20) NOT NULL,
+  weight DECIMAL(8,2) NOT NULL,
+  total INT NOT NULL,
+  deposit_date DATE NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  INDEX idx_owner (user_id, id)
+);
